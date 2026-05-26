@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Face Recognition</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">Local recognition workspace</p>
+        <h1>Live Face Recognition</h1>
+      </div>
+      <div class="top-actions">
+        <span id="statusBadge" class="status-badge">Stopped</span>
+        <button id="exitButton" type="button" class="button danger">Exit App</button>
+      </div>
+    </header>
+
+    <section class="metrics-grid" aria-label="Recognition summary">
+      <article class="metric">
+        <span class="metric-label">Camera</span>
+        <strong id="cameraState">Offline</strong>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Known faces</span>
+        <strong id="knownFaceCount">0</strong>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Model</span>
+        <strong id="modelState">HOG</strong>
+      </article>
+      <article class="metric">
+        <span class="metric-label">Tolerance</span>
+        <strong id="metricTolerance">0.60</strong>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <section class="video-panel" aria-label="Processed webcam stream">
+        <div class="panel-heading">
+          <div>
+            <h2>Recognition Stream</h2>
+            <p>Processed webcam feed with detected identities.</p>
+          </div>
+          <span class="live-indicator" id="liveIndicator">Idle</span>
+        </div>
+
+        <div class="video-frame">
+          <img id="videoFeed" alt="Processed webcam stream with recognition labels">
+          <div id="emptyState" class="empty-state">
+            <strong>Camera paused</strong>
+            <span>Start the webcam to begin local recognition.</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="Live recognition controls">
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>Session</h2>
+            <p id="message" role="status">Ready.</p>
+          </div>
+          <div class="button-row">
+            <button id="startButton" type="button" class="button primary">Start</button>
+            <button id="stopButton" type="button" class="button neutral">Stop</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>Settings</h2>
+          </div>
+          <label>
+            <span>Camera index</span>
+            <input id="cameraIndex" type="number" min="0" value="0">
+          </label>
+          <label>
+            <span>Tolerance</span>
+            <span class="range-row">
+              <input id="tolerance" type="range" min="0.1" max="1" step="0.05" value="0.6">
+              <span id="toleranceValue">0.60</span>
+            </span>
+          </label>
+          <label>
+            <span>Detection model</span>
+            <select id="detectionModel">
+              <option value="hog">HOG (CPU)</option>
+              <option value="cnn">CNN (experimental)</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>Known Faces</h2>
+          </div>
+          <ul id="knownFaces" class="known-faces"></ul>
+          <ul id="warnings" class="warnings"></ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

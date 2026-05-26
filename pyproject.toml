@@ -1,0 +1,35 @@
+[project]
+name = "live-face-recognition"
+version = "0.1.0"
+description = "Local webcam-based live face recognition portfolio project."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn[standard]>=0.30.0",
+  "opencv-python>=4.9.0.80",
+  "dlib-bin>=20.0.1; platform_system == 'Windows'",
+  "dlib>=19.7; platform_system != 'Windows'",
+  "face-recognition-models>=0.3.0",
+  "Pillow>=10.0.0",
+  "setuptools>=68.0.0,<81.0.0",
+  "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pyinstaller>=6.8.0",
+  "pytest>=8.2.0",
+]
+
+[project.scripts]
+live-face-recognition = "face_recognition_app.main:run"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+  "--basetemp=.tmp/pytest",
+  "-p",
+  "no:cacheprovider",
+]
